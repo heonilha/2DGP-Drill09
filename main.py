@@ -17,14 +17,16 @@ def handle_events():
 
 def reset_world():
     global boy
+    global grass_front
+    global grass_back
 
-    grass_front = Grass()
-    grass_back= Grass()
-    grass_back.y = 90
+    grass_front =  Grass(30)
+    grass_back= Grass(60)
     game_world.add_object(grass_back, 0)
     game_world.add_object(grass_front, 2)
     boy = Boy()
     game_world.add_object(boy, 1)
+
     pass
 
 
