@@ -1,22 +1,35 @@
 from pico2d import *
-from game_world import world
+from boy import Boy
+from grass import Grass
+import game_world
+
 def handle_events():
-    pass
+    global running
+
+    event_list = get_events()
+    for event in event_list:
+        if event.type == SDL_QUIT:
+            running = False
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
+            running = False
+        else:
+            boy.handle_event(event)
 
 def reset_world():
     pass
 
+
 def update_world():
-    world.update()
-    pass
+    game_world.update()
+
 
 def render_world():
     clear_canvas()
-    world.render()
+    game_world.render()
     update_canvas()
-    pass
 
 running = True
+
 open_canvas()
 reset_world()
 while running:
