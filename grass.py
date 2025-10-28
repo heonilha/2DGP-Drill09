@@ -5,7 +5,7 @@ class Grass:
     def __init__(self):
         self.image = load_image('grass.png')
 
-    def draw(self,y):
+    def draw(self,y=30):
         self.image.draw(400, y)
 
     def update(self):
